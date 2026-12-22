@@ -1,0 +1,32 @@
+{
+  "name": "pbl-program-intelligence-assistant",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PBL Program Intelligence & Grant Reporting Assistant",
+  "type": "module",
+  "scripts": {
+    "seed": "tsx server/src/db/seed.ts",
+    "dev": "tsx watch server/src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server/src/index.js",
+    "test": "tsx --test server/tests/*.test.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build:all": "npm run build && npm --prefix client ci --include=dev && npm --prefix client run build"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "csv-parse": "^5.6.0",
+    "express": "^5.1.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.13.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

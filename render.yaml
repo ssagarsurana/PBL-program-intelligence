@@ -1,0 +1,15 @@
+# Render "Blueprint": tells Render how to build and run this app.
+# One web service runs both the API and the React screens.
+# The SQLite database is rebuilt from the CSV files every time the service starts,
+# so no paid disk is needed (the data is read-only).
+services:
+  - type: web
+    name: pbl-program-intelligence
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build:all
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
